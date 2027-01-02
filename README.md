@@ -2,6 +2,10 @@
 
 **AI-Powered Fake News Detection and Verification System**
 
+- **Live Web App:** https://truthlens-ai-w9qx.onrender.com
+- **Live API Docs (Swagger):** https://truthlens-ai-w9qx.onrender.com/docs
+- **GitHub Repository:** https://github.com/hackerbhai9554-ai/Fake-News-Detection
+
 > **Core Epistemic Principle**: TruthLens AI strictly separates **statistical Machine Learning predictions** (patterns learned from historical datasets) from **verified factual evidence** (retrieved from independent fact-checking publishers). A model prediction alone never proves that news is true or false.
 
 ---

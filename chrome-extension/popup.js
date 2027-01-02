@@ -1,5 +1,5 @@
 /* TruthLens AI — Manifest V3 Popup Controller (XSS-Safe) */
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://truthlens-ai-w9qx.onrender.com";
 
 function escapeHtml(s) {
   return String(s ?? "")
@@ -104,7 +104,7 @@ function renderReport(data, extractedImageUrl) {
   if (extractedImageUrl) {
     const safeImg = safeUrl(extractedImageUrl);
     if (safeImg) {
-      imgBox.innerHTML = `<strong>Lead Image Detected:</strong> <a href="http://127.0.0.1:8000/pages/image-check.html" target="_blank" rel="noopener noreferrer">Open Image Verifier ↗</a><br/><span class="muted">${escapeHtml(safeImg.slice(0, 110))}</span>`;
+      imgBox.innerHTML = `<strong>Lead Image Detected:</strong> <a href="${API_BASE}/pages/image-check.html" target="_blank" rel="noopener noreferrer">Open Image Verifier ↗</a><br/><span class="muted">${escapeHtml(safeImg.slice(0, 110))}</span>`;
       setVisible("img-url-box", true);
     } else {
       setVisible("img-url-box", false);
