@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyze News — TruthLens AI</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">TL</span><span>TruthLens AI</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="analyze.html" class="active">Analyze News</a>
+        <a href="image-check.html">Image Check</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html">History</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin:0 0 0.25rem;color:var(--navy-900);">Analyze News &amp; Claims</h1>
+    <p class="muted" style="margin:0 0 1.25rem;">Submit an English or Hindi headline, full article, or public URL. Sign in to save reports to your private history.</p>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-text" type="button">Headline / Article Text</button>
+        <button class="tab-btn" id="tab-url" type="button">News Article URL</button>
+      </div>
+
+      <div id="err-box" class="alert alert-error hidden"></div>
+
+      <form id="analyze-form">
+        <div id="text-fields">
+          <div class="form-group">
+            <label for="headline">Headline (optional)</label>
+            <input class="input" id="headline" type="text" maxlength="400" placeholder="e.g., SHOCKING: Government announces free 50 lakh for every citizen!" />
+          </div>
+          <div class="form-group">
+            <label for="news-text">Claim or Full Article Text (English, Hindi, or Hinglish)</label>
+            <textarea id="news-text" maxlength="12000" placeholder="Paste news text or a claim here..."></textarea>
+          </div>
+        </div>
+
+        <div id="url-fields" class="hidden">
+          <div class="form-group">
+            <label for="news-url">Public News Article URL (SSRF-protected)</label>
+            <input class="input" id="news-url" type="url" maxlength="2048" placeholder="https://example-news-site.com/article" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="auto">Auto Detect (EN / HI / Hinglish)</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi (Devanagari)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="domain">English Model Domain</label>
+            <select id="domain">
+              <option value="liar2">Political / Factual Claims (LIAR2)</option>
+              <option value="fakenewsnet">News Headlines (FakeNewsNet)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;gap:1rem;padding-bottom:0.65rem;">
+            <label style="display:flex;align-items:center;gap:0.4rem;margin:0;cursor:pointer;">
+              <input type="checkbox" id="opt-xai" checked /> LIME &amp; SHAP
+            </label>
+            <label style="display:flex;align-items:center;gap:0.4rem;margin:0;cursor:pointer;">
+              <input type="checkbox" id="opt-fc" checked /> Fact-Check API
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <button id="submit-btn" class="btn btn-primary btn-lg" type="submit">Analyze News</button>
+          <button id="sample-en" class="btn btn-outline btn-sm" type="button">Try English Sample</button>
+          <button id="sample-hi" class="btn btn-outline btn-sm" type="button">Try Hindi Sample</button>
+        </div>
+      </form>
+    </div>
+
+    <section id="result-section" class="hidden mt-3">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div class="muted" style="font-size:0.8rem;font-weight:700;text-transform:uppercase;">Statistical ML Prediction</div>
+            <h2 id="res-verdict" style="margin:0.2rem 0 0.45rem;">—</h2>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <span id="res-badge" class="badge badge-blue">—</span>
+              <span id="res-lang-badge" class="badge badge-slate">—</span>
+              <span id="res-saved-badge" class="badge badge-slate">—</span>
+            </div>
+          </div>
+          <div style="min-width:220px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:600;">
+              <span>Calibrated Confidence</span><span id="res-conf-pct">0%</span>
+            </div>
+            <div class="progress-track"><div id="res-conf-bar" class="progress-fill" style="width:0%;background:var(--blue-600);"></div></div>
+            <div class="muted mt-1" id="res-model-meta" style="font-size:0.78rem;">—</div>
+          </div>
+        </div>
+
+        <div id="res-caveat" class="alert alert-warn mt-2 hidden"></div>
+        <div id="res-disclaimer" class="alert alert-info mt-2" style="margin-bottom:0;font-size:0.85rem;"></div>
+      </div>
+
+      <div id="xai-card" class="card mt-2 hidden">
+        <h3>Explainable AI — Why the Model Made This Prediction</h3>
+        <p id="xai-summary" class="muted" style="margin-bottom:0.9rem;"></p>
+
+        <div id="highlight-wrap" class="hidden mb-2">
+          <div style="font-size:0.82rem;font-weight:700;margin-bottom:0.4rem;">
+            Highlighted Input (<span style="color:var(--red-700);">red = pushes Fake/False</span>, <span style="color:var(--green-700);">green = pushes Real/True</span>)
+          </div>
+          <div id="xai-highlights" class="highlight-box"></div>
+        </div>
+
+        <div class="grid-2 mt-2">
+          <div id="lime-panel"></div>
+          <div id="shap-panel"></div>
+        </div>
+        <p id="xai-note" class="muted mt-2" style="font-size:0.8rem;"></p>
+      </div>
+
+      <div id="fc-card" class="card mt-2 hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <h3 style="margin:0;">Independent Fact-Check Evidence</h3>
+          <span id="fc-category" class="badge badge-slate">—</span>
+        </div>
+        <p id="fc-msg" class="muted mt-1" style="margin-bottom:0.75rem;"></p>
+        <div id="fc-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    let mode = "text";
+    const tabText = document.getElementById("tab-text");
+    const tabUrl = document.getElementById("tab-url");
+    const textFields = document.getElementById("text-fields");
+    const urlFields = document.getElementById("url-fields");
+
+    tabText.addEventListener("click", () => {
+      mode = "text";
+      tabText.classList.add("active"); tabUrl.classList.remove("active");
+      textFields.classList.remove("hidden"); urlFields.classList.add("hidden");
+    });
+    tabUrl.addEventListener("click", () => {
+      mode = "url";
+      tabUrl.classList.add("active"); tabText.classList.remove("active");
+      urlFields.classList.remove("hidden"); textFields.classList.add("hidden");
+    });
+
+    document.getElementById("sample-en").addEventListener("click", () => {
+      tabText.click();
+      document.getElementById("headline").value = "SHOCKING: Government announces free 50 lakh for every citizen!";
+      document.getElementById("news-text").value = "A viral message claims the government will transfer 50 lakh rupees to every citizen tomorrow morning.";
+      document.getElementById("domain").value = "liar2";
+    });
+    document.getElementById("sample-hi").addEventListener("click", () => {
+      tabText.click();
+      document.getElementById("headline").value = "";
+      document.getElementById("news-text").value = "सरकार ने कल से हर नागरिक को 50 लाख रुपये मुफ्त देने का बड़ा दावा किया है।";
+      document.getElementById("language").value = "auto";
+    });
+
+    function renderWeightPanel(title, items, labelKey, valKey) {
+      if (!items || !items.length) return `<div><h4 style="margin:0 0 0.4rem;">${TruthLens.escapeHtml(title)}</h4><p class="muted">No local attributions available.</p></div>`;
+      const maxAbs = Math.max(...items.map((x) => Math.abs(x[valKey])), 0.001);
+      const rows = items.map((x) => {
+        const val = Number(x[valKey]);
+        const pct = Math.min(100, (Math.abs(val) / maxAbs) * 100).toFixed(1);
+        const color = val > 0 ? "#dc2626" : "#16a34a";
+        return `
+          <div class="weight-row">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;">${TruthLens.escapeHtml(x[labelKey])}</span>
+            <div class="weight-bar-wrap"><div class="weight-bar" style="width:${pct}%;background:${color};"></div></div>
+            <span style="text-align:right;font-family:monospace;color:${color};">${val > 0 ? "+" : ""}${val.toFixed(3)}</span>
+          </div>`;
+      }).join("");
+      return `<div><h4 style="margin:0 0 0.5rem;color:var(--navy-900);">${TruthLens.escapeHtml(title)}</h4>${rows}</div>`;
+    }
+
+    document.getElementById("analyze-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("err-box");
+      const btn = document.getElementById("submit-btn");
+      errBox.classList.add("hidden");
+
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+      try {
+        let data;
+        if (mode === "text") {
+          const text = document.getElementById("news-text").value.trim();
+          const headline = document.getElementById("headline").value.trim();
+          if (text.length < 10 && headline.length < 10) {
+            throw new Error("Please enter at least 10 characters of headline or article text.");
+          }
+          data = await TruthLens.apiFetch("/api/analyze", {
+            method: "POST",
+            body: JSON.stringify({
+              headline,
+              text: text || headline,
+              language: document.getElementById("language").value,
+              domain: document.getElementById("domain").value,
+              include_explanation: document.getElementById("opt-xai").checked,
+              include_fact_check: document.getElementById("opt-fc").checked,
+            }),
+          });
+        } else {
+          const url = document.getElementById("news-url").value.trim();
+          data = await TruthLens.apiFetch("/api/analyze-url", {
+            method: "POST",
+            body: JSON.stringify({
+              url,
+              language: document.getElementById("language").value,
+              domain: document.getElementById("domain").value,
+              include_explanation: document.getElementById("opt-xai").checked,
+              include_fact_check: document.getElementById("opt-fc").checked,
+            }),
+          });
+        }
+        renderResult(data);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze News";
+      }
+    });
+
+    function renderResult(d) {
+      document.getElementById("result-section").classList.remove("hidden");
+      document.getElementById("res-verdict").textContent = d.prediction;
+
+      const bClass = TruthLens.verdictBadgeClass(d.prediction, d.is_uncertain);
+      const badge = document.getElementById("res-badge");
+      badge.className = `badge ${bClass}`;
+      badge.textContent = d.is_uncertain ? "Uncertain Band" : (bClass === "badge-red" ? "Higher Risk Pattern" : "Lower Risk Pattern");
+
+      const langName = d.detected_language?.language_name || d.routed_language || "en";
+      document.getElementById("res-lang-badge").textContent = `Detected: ${langName}`;
+      document.getElementById("res-saved-badge").textContent = d.saved_to_history ? `Saved (#${d.analysis_id})` : "Guest (sign in to save)";
+
+      const pct = (Number(d.confidence) * 100).toFixed(1);
+      document.getElementById("res-conf-pct").textContent = `${pct}%`;
+      const bar = document.getElementById("res-conf-bar");
+      bar.style.width = `${pct}%`;
+      bar.style.background = d.is_uncertain ? "#d97706" : (bClass === "badge-red" ? "#dc2626" : "#16a34a");
+      document.getElementById("res-model-meta").textContent = `${d.model_name} · ${d.dataset_domain} · calibrated=${d.calibrated}`;
+
+      const cav = document.getElementById("res-caveat");
+      if (d.domain_caveat) {
+        cav.textContent = `Domain Caveat: ${d.domain_caveat}`;
+        cav.classList.remove("hidden");
+      } else {
+        cav.classList.add("hidden");
+      }
+      document.getElementById("res-disclaimer").textContent = d.disclaimer || "";
+
+      // XAI section
+      const xaiCard = document.getElementById("xai-card");
+      if (d.explanation) {
+        xaiCard.classList.remove("hidden");
+        document.getElementById("xai-summary").textContent = d.explanation.summary || "";
+        document.getElementById("xai-note").textContent = d.explanation.epistemic_note || "";
+        const hlWrap = document.getElementById("highlight-wrap");
+        const hlBox = document.getElementById("xai-highlights");
+        if (d.explanation.highlights && d.explanation.highlights.length) {
+          hlWrap.classList.remove("hidden");
+          hlBox.innerHTML = d.explanation.highlights.map((h) => {
+            const safe = TruthLens.escapeHtml(h.token);
+            if (h.role === "risk") return `<span class="tok-risk" style="--alpha:${(0.14 + h.strength * 0.36).toFixed(2)}" title="Weight: +${h.weight}">${safe}</span>`;
+            if (h.role === "reliable") return `<span class="tok-reliable" style="--alpha:${(0.14 + h.strength * 0.36).toFixed(2)}" title="Weight: ${h.weight}">${safe}</span>`;
+            return safe;
+          }).join("");
+        } else {
+          hlWrap.classList.add("hidden");
+        }
+        document.getElementById("lime-panel").innerHTML = d.explanation.lime
+          ? renderWeightPanel("LIME Local Perturbation Weights", d.explanation.lime.features, "word", "weight")
+          : "";
+        document.getElementById("shap-panel").innerHTML = d.explanation.shap
+          ? renderWeightPanel("SHAP Exact Log-Odds Contributions", d.explanation.shap.features, "term", "shap_value")
+          : "";
+      } else {
+        xaiCard.classList.add("hidden");
+      }
+
+      // Fact-check section
+      const fcCard = document.getElementById("fc-card");
+      if (d.fact_check) {
+        fcCard.classList.remove("hidden");
+        document.getElementById("fc-category").textContent = d.fact_check.evidence_category || "Insufficient evidence";
+        document.getElementById("fc-msg").textContent = d.fact_check.message || "";
+        const list = document.getElementById("fc-list");
+        if (d.fact_check.evidence && d.fact_check.evidence.length) {
+          list.innerHTML = d.fact_check.evidence.map((ev) => {
+            const url = TruthLens.safeHttpUrl(ev.source_url);
+            return `
+              <div style="border:1px solid var(--slate-200);border-radius:10px;padding:0.9rem;margin-bottom:0.75rem;">
+                <div style="display:flex;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                  <strong>${TruthLens.escapeHtml(ev.source_name)}</strong>
+                  <span class="badge badge-blue">Publisher Verdict: ${TruthLens.escapeHtml(ev.source_verdict)}</span>
+                </div>
+                <div style="margin:0.35rem 0;font-size:0.92rem;">${TruthLens.escapeHtml(ev.matched_claim)}</div>
+                <div class="muted" style="font-size:0.82rem;">
+                  Date: ${TruthLens.escapeHtml(ev.publication_date || "—")} · Relevance: ${(Number(ev.relevance_score) * 100).toFixed(0)}%
+                  ${url ? ` · <a href="${url}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>` : ""}
+                </div>
+              </div>`;
+          }).join("");
+        } else {
+          list.innerHTML = "";
+        }
+      } else {
+        fcCard.classList.add("hidden");
+      }
+      document.getElementById("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>

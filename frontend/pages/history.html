@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis History — TruthLens AI</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">TL</span><span>TruthLens AI</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="analyze.html">Analyze News</a>
+        <a href="image-check.html">Image Check</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html" class="active">History</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin:0 0 0.25rem;color:var(--navy-900);">Your Analysis History</h1>
+    <p class="muted" style="margin:0 0 1.25rem;">Protected strictly by your account JWT — other users cannot view your reports.</p>
+
+    <div id="hist-err" class="alert alert-error hidden"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Preview</th>
+              <th>Lang</th>
+              <th>Prediction</th>
+              <th>Confidence</th>
+              <th>Evidence</th>
+              <th>Report</th>
+            </tr>
+          </thead>
+          <tbody id="hist-body">
+            <tr><td colspan="7" class="muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin:0;color:var(--navy-900);" id="m-title">Report Detail</h2>
+        <button class="btn btn-outline btn-sm" id="m-close" type="button">Close</button>
+      </div>
+      <div id="m-content"></div>
+    </div>
+  </div>
+
+  <script src="../script.js"></script>
+  <script>
+    const modal = document.getElementById("detail-modal");
+    document.getElementById("m-close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    async function openDetail(id) {
+      try {
+        const d = await TruthLens.apiFetch(`/api/history/${id}`);
+        document.getElementById("m-title").textContent = `Report #${d.id}`;
+        const url = TruthLens.safeHttpUrl(d.input_url);
+        const evHtml = (d.evidence || []).length
+          ? d.evidence.map((ev) => {
+              const eurl = TruthLens.safeHttpUrl(ev.source_url);
+              return `<div style="border:1px solid var(--slate-200);border-radius:8px;padding:0.65rem;margin-bottom:0.5rem;">
+                <strong>${TruthLens.escapeHtml(ev.source_name)}</strong> · <span class="badge badge-blue">${TruthLens.escapeHtml(ev.source_verdict)}</span>
+                <div class="muted" style="font-size:0.84rem;margin-top:0.25rem;">${TruthLens.escapeHtml(ev.matched_claim)}</div>
+                ${eurl ? `<a href="${eurl}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem;">Open source ↗</a>` : ""}
+              </div>`;
+            }).join("")
+          : '<p class="muted">No external fact-check evidence stored for this report.</p>';
+
+        document.getElementById("m-content").innerHTML = `
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <span class="badge ${TruthLens.verdictBadgeClass(d.prediction, d.is_uncertain)}">${TruthLens.escapeHtml(d.prediction)}</span>
+            <span class="badge badge-blue">${(d.confidence * 100).toFixed(1)}% conf</span>
+            <span class="badge badge-slate">${TruthLens.escapeHtml(d.language)} · ${TruthLens.escapeHtml(d.model_name)}</span>
+          </div>
+          <p style="font-size:0.93rem;white-space:pre-wrap;background:var(--slate-50);padding:0.85rem;border-radius:8px;border:1px solid var(--slate-200);">${TruthLens.escapeHtml(d.input_text)}</p>
+          ${url ? `<p style="font-size:0.84rem;">Source URL: <a href="${url}" target="_blank" rel="noopener noreferrer">${TruthLens.escapeHtml(url)}</a></p>` : ""}
+          ${d.explanation?.summary ? `<div class="alert alert-info" style="font-size:0.86rem;"><strong>Explanation:</strong> ${TruthLens.escapeHtml(d.explanation.summary)}</div>` : ""}
+          <h4 style="margin-bottom:0.4rem;">Saved Evidence (${TruthLens.escapeHtml(d.evidence_category)})</h4>
+          ${evHtml}`;
+        modal.classList.add("open");
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    (async () => {
+      if (!TruthLens.requireAuth("login.html")) return;
+      try {
+        const res = await TruthLens.apiFetch("/api/history?limit=100");
+        const tbody = document.getElementById("hist-body");
+        if (!res.items.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="muted">No saved analyses yet. Visit <a href="analyze.html">Analyze News</a>!</td></tr>';
+          return;
+        }
+        tbody.innerHTML = res.items.map((r) => `
+          <tr>
+            <td style="white-space:nowrap;font-size:0.82rem;">${TruthLens.escapeHtml(TruthLens.formatDate(r.created_at))}</td>
+            <td style="max-width:290px;">${TruthLens.escapeHtml(r.input_text_preview)}</td>
+            <td><span class="badge badge-blue">${TruthLens.escapeHtml(r.language)}</span></td>
+            <td><span class="badge ${TruthLens.verdictBadgeClass(r.prediction, r.is_uncertain)}">${TruthLens.escapeHtml(r.prediction)}</span></td>
+            <td>${(r.confidence * 100).toFixed(1)}%</td>
+            <td style="font-size:0.82rem;">${TruthLens.escapeHtml(r.evidence_category)}</td>
+            <td><button class="btn btn-outline btn-sm" type="button" onclick="openDetail(${r.id})">View</button></td>
+          </tr>`).join("");
+      } catch (err) {
+        if (err.status === 401) {
+          TruthLens.clearSession();
+          window.location.href = "login.html";
+          return;
+        }
+        const el = document.getElementById("hist-err");
+        el.textContent = err.message;
+        el.classList.remove("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>

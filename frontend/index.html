@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthLens AI — Fake News Detection &amp; Verification Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">TL</span>
+        <span>TruthLens AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="pages/analyze.html">Analyze News</a>
+        <a href="pages/image-check.html">Image Check</a>
+        <a href="pages/analytics.html">Analytics</a>
+        <a href="pages/dashboard.html">Dashboard</a>
+        <a href="pages/history.html">History</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Explainable AI · Hindi &amp; English · Real Fact-Check API</div>
+        <h1>Verify News with <span>Transparency</span>, Not Guesswork.</h1>
+        <p>
+          TruthLens AI combines calibrated Machine Learning, LIME &amp; SHAP explainability,
+          Hindi–English multilingual detection, independent fact-checking, perceptual-hash image
+          verification, and cybersecurity-first engineering into one platform.
+        </p>
+        <div class="hero-ctas">
+          <a href="pages/analyze.html" class="btn btn-primary btn-lg">Analyze News Now</a>
+          <a href="pages/image-check.html" class="btn btn-light btn-lg">Verify an Image</a>
+        </div>
+        <p class="mt-2" style="font-size:0.84rem;color:#94a3b8;margin-bottom:0;">
+          Core Principle: ML predictions reflect statistical text patterns — they are never claimed as factual proof without independent evidence.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;color:#93c5fd;font-weight:700;">Real Verified Benchmarks</div>
+        <div style="font-size:1.05rem;font-weight:600;margin-top:0.25rem;">Measured on leak-free held-out test sets</div>
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <strong>0.853</strong>
+            <small>FakeNewsNet ROC-AUC<br/>(unseen publishers)</small>
+          </div>
+          <div class="hero-stat">
+            <strong>0.754</strong>
+            <small>FakeNewsNet F1-Macro<br/>(tuned threshold 0.38)</small>
+          </div>
+          <div class="hero-stat">
+            <strong>0.758</strong>
+            <small>LIAR2 ROC-AUC<br/>(no leaky columns)</small>
+          </div>
+          <div class="hero-stat">
+            <strong>EN + HI</strong>
+            <small>Devanagari &amp; Hinglish<br/>auto-detection</small>
+          </div>
+        </div>
+        <div class="mt-2">
+          <a href="pages/analytics.html" style="color:#93c5fd;font-size:0.88rem;font-weight:600;">Explore full benchmark dashboard →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>End-to-End Verification Features</h2>
+      <p>Built phase by phase with genuine ML models, real datasets, and strict security controls.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="feature-icon">🧠</div>
+        <h3>Calibrated Multi-Model ML</h3>
+        <p>Compares 8 supervised algorithms (Logistic Regression, Naive Bayes, SVM, RF, Decision Tree, KNN, Gradient Boosting, XGBoost) plus 5 unsupervised clustering &amp; topic methods.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🔍</div>
+        <h3>Explainable AI (LIME &amp; SHAP)</h3>
+        <p>Highlights the exact words pushing a prediction higher or lower — computed live from the trained model with zero hardcoded suspicious word lists.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🌐</div>
+        <h3>Hindi &amp; English Support</h3>
+        <p>Automatic Devanagari, English, and Hinglish detection with Unicode-safe preprocessing and separate EN vs HI evaluation benchmarks.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">📰</div>
+        <h3>Independent Fact-Checking</h3>
+        <p>Extracts verifiable claims and queries the official Google Fact Check Tools API, ranking publisher verdicts separately from ML scores.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🖼️</div>
+        <h3>Image Verification</h3>
+        <p>Validates image integrity, extracts EXIF/GPS metadata neutrally, detects reused or resized copies via perceptual hashing (pHash), and runs OpenCV diagnostics.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Cybersecurity First</h3>
+        <p>Argon2 password hashing, revocable JWT sessions, IDOR-protected history, SSRF-safe URL fetching, strict CORS, rate limiting, and XSS-safe rendering.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="section-title">
+      <h2>How TruthLens AI Works</h2>
+      <p>Every submission goes through a transparent multi-signal pipeline.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3>Submit Content</h3>
+        <p>Paste a headline, full article, Hindi/English claim, public URL, or news image (or use the Chrome Extension).</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3>Detect &amp; Predict</h3>
+        <p>Auto-detect language, apply identical preprocessing, and score with a calibrated ML model that abstains when uncertain.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3>Explain Why</h3>
+        <p>Generate LIME &amp; SHAP token attributions showing which terms moved the statistical score up or down.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">4</span>
+        <h3>Cross-Check Evidence</h3>
+        <p>Retrieve independent fact-check articles and image-reuse matches so humans can verify sources directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Technology Stack</h2>
+      <p>Modern open-source tools across Machine Learning, NLP, Backend, Security, and Web.</p>
+    </div>
+    <div class="tech-grid">
+      <span class="tech-pill">Python 3.14</span>
+      <span class="tech-pill">FastAPI &amp; Uvicorn</span>
+      <span class="tech-pill">Scikit-learn</span>
+      <span class="tech-pill">XGBoost</span>
+      <span class="tech-pill">LIME &amp; SHAP</span>
+      <span class="tech-pill">NLTK &amp; Indic Unicode NLP</span>
+      <span class="tech-pill">PyTorch / XLM-RoBERTa Ready</span>
+      <span class="tech-pill">Pillow, OpenCV &amp; ImageHash</span>
+      <span class="tech-pill">SQLAlchemy ORM (SQLite / PostgreSQL)</span>
+      <span class="tech-pill">Argon2 &amp; JWT</span>
+      <span class="tech-pill">Chart.js</span>
+      <span class="tech-pill">Chrome Extension (MV3)</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>TruthLens AI</strong> — B.Tech CSE Project · Built with real datasets, explainability &amp; security.
+      </div>
+      <div>
+        <a href="pages/analyze.html" style="color:#93c5fd;margin-right:1rem;">Analyze</a>
+        <a href="pages/analytics.html" style="color:#93c5fd;margin-right:1rem;">Analytics</a>
+        <a href="/docs" style="color:#93c5fd;">API Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Dataset: QCRI/LlamaLens-Hindi (fake-news)
+Model: Linear SVM (Calibrated)
+
+                           precision    recall  f1-score   support
+
+           Class 0 (Real)     0.9945    0.9991    0.9968      1087
+Class 1 (Fake/Fact-Check)     0.9986    0.9917    0.9952       727
+
+                 accuracy                         0.9961      1814
+                macro avg     0.9966    0.9954    0.9960      1814
+             weighted avg     0.9962    0.9961    0.9961      1814

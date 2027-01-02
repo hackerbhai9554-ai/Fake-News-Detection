@@ -1,0 +1,179 @@
+{
+  "dataset": "liar2",
+  "sample_size": 2499,
+  "note": "Unsupervised methods are strictly exploratory (topic discovery, clustering, near-duplicates, outliers) \u2014 never Fake/Real verdicts.",
+  "kmeans": {
+    "silhouette_by_k": {
+      "4": 0.0334,
+      "5": 0.0459,
+      "6": 0.0486,
+      "8": 0.0571
+    },
+    "best_k": 8,
+    "best_silhouette": 0.0571,
+    "cluster_sizes": {
+      "cluster_0": 103,
+      "cluster_1": 952,
+      "cluster_2": 212,
+      "cluster_3": 179,
+      "cluster_4": 300,
+      "cluster_5": 142,
+      "cluster_6": 213,
+      "cluster_7": 398
+    },
+    "top_terms": {
+      "cluster_0": [
+        "trump",
+        "donald trump",
+        "donald",
+        "president",
+        "say donald",
+        "say",
+        "president donald"
+      ],
+      "cluster_1": [
+        "show",
+        "obama",
+        "president",
+        "million",
+        "job",
+        "tax",
+        "biden"
+      ],
+      "cluster_2": [
+        "health",
+        "care",
+        "health care",
+        "would",
+        "social",
+        "plan",
+        "security"
+      ],
+      "cluster_3": [
+        "year",
+        "last",
+        "last year",
+        "10",
+        "10 year",
+        "say",
+        "past"
+      ],
+      "cluster_4": [
+        "say",
+        "said",
+        "not",
+        "texas",
+        "bill",
+        "dead",
+        "rep"
+      ],
+      "cluster_5": [
+        "percent",
+        "tax",
+        "90 percent",
+        "40 percent",
+        "say",
+        "people",
+        "90"
+      ],
+      "cluster_6": [
+        "state",
+        "united state",
+        "united",
+        "job",
+        "say",
+        "nation",
+        "tax"
+      ],
+      "cluster_7": [
+        "people",
+        "one",
+        "vaccine",
+        "covid19",
+        "law",
+        "city",
+        "go"
+      ]
+    }
+  },
+  "dbscan": {
+    "eps": 0.35,
+    "min_samples": 10,
+    "clusters_found": 1,
+    "outlier_count": 201,
+    "outlier_fraction": 0.0804
+  },
+  "agglomerative": {
+    "subset_size": 1200,
+    "n_clusters": 8,
+    "silhouette": 0.0416
+  },
+  "pca_2d_explained_variance": [
+    0.045,
+    0.0333
+  ],
+  "lda_topics": {
+    "topic_0": [
+      "people",
+      "school",
+      "show",
+      "biden",
+      "photo",
+      "city",
+      "joe",
+      "security"
+    ],
+    "topic_1": [
+      "new",
+      "job",
+      "rate",
+      "florida",
+      "every",
+      "wisconsin",
+      "state",
+      "video"
+    ],
+    "topic_2": [
+      "obama",
+      "president",
+      "say",
+      "money",
+      "clinton",
+      "since",
+      "house",
+      "white"
+    ],
+    "topic_3": [
+      "say",
+      "state",
+      "united",
+      "go",
+      "not",
+      "time",
+      "country",
+      "dont"
+    ],
+    "topic_4": [
+      "say",
+      "trump",
+      "health",
+      "care",
+      "donald",
+      "covid19",
+      "not",
+      "want"
+    ],
+    "topic_5": [
+      "year",
+      "percent",
+      "tax",
+      "state",
+      "say",
+      "last",
+      "million",
+      "texas"
+    ]
+  },
+  "near_duplicate_pairs_found": 0,
+  "near_duplicate_examples": []
+}

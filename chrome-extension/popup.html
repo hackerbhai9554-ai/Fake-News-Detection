@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TruthLens AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">TL</div>
+      <span>TruthLens AI</span>
+    </div>
+    <span id="backend-status" class="status-dot">Checking...</span>
+  </div>
+
+  <div class="wrap">
+    <p class="muted" style="margin:0 0 10px;">
+      Only analyzes content when you click below — no background browsing tracking.
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-selection" class="btn btn-primary" type="button">Analyze Selected</button>
+      <button id="btn-page" class="btn btn-outline" type="button">Analyze Page</button>
+    </div>
+    <button id="btn-headline" class="btn btn-outline btn-full" type="button">Check Headline &amp; Lead Image</button>
+
+    <div id="error-box" class="alert alert-error hidden"></div>
+    <div id="loading-box" class="alert alert-info hidden">Analyzing via TruthLens AI backend...</div>
+
+    <div id="result-card" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+        <strong id="res-verdict" style="font-size:13.5px;">—</strong>
+        <span id="res-lang" class="badge badge-blue">—</span>
+      </div>
+      <div class="bar-track">
+        <div id="res-bar" class="bar-fill" style="width:0%;background:#2563eb;"></div>
+      </div>
+      <div class="muted" id="res-meta">—</div>
+
+      <div id="xai-section" style="margin-top:8px;">
+        <strong style="font-size:11.5px;">Top Model Word Signals (LIME)</strong>
+        <div id="xai-chips" class="chip-list"></div>
+        <p id="xai-summary" class="muted" style="margin:6px 0 0;"></p>
+      </div>
+
+      <div id="fc-section" style="margin-top:8px;">
+        <strong style="font-size:11.5px;">Fact-Check Evidence: <span id="fc-cat">—</span></strong>
+        <div id="fc-items"></div>
+      </div>
+
+      <div id="img-url-box" class="alert alert-info hidden" style="word-break:break-all;"></div>
+      <div class="alert alert-info" style="font-size:10.5px;margin-top:8px;">
+        ML prediction reflects statistical text patterns, NOT proof of misinformation.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Local API: 127.0.0.1:8000</span>
+    <a href="http://127.0.0.1:8000/pages/analyze.html" target="_blank" rel="noopener noreferrer">Open Full App ↗</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Dataset: FAKENEWSNET
+Model: Linear SVM (Calibrated) (calibrated=True)
+Test samples: 1713
+
+                            precision    recall  f1-score   support
+
+Class 0 (Real/Mostly True)     0.8157    0.9494    0.8775      1226
+ Class 1 (Fake/Misleading)     0.7832    0.4600    0.5796       487
+
+                  accuracy                         0.8103      1713
+                 macro avg     0.7995    0.7047    0.7285      1713
+              weighted avg     0.8065    0.8103    0.7928      1713

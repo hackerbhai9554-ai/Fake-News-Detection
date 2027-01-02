@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+.venv/
+.nltk_data/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Large / Downloaded Data (re-fetch via documented scripts)
+datasets/english/raw/
+datasets/hindi/raw/
+datasets/english/processed/
+datasets/hindi/processed/
+
+# Saved Model Binaries
+# NOTE: Classical TruthLens models + SHAP backgrounds total only ~6.4 MB,
+# so they are tracked in Git for 1-click cloud deployment (Render / HF Spaces).
+# Keep large transformer weights ignored if fine-tuned later:
+backend/models/saved_model/*.pt
+backend/models/saved_model/*.bin
+backend/models/saved_model/*.safetensors
+backend/models/saved_model/xlmr_*/
+
+# Uploads & Temporary Files
+uploads/
+tmp/
+*.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

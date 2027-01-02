@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Verification — TruthLens AI</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">TL</span><span>TruthLens AI</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="analyze.html">Analyze News</a>
+        <a href="image-check.html" class="active">Image Check</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html">History</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin:0 0 0.25rem;color:var(--navy-900);">Image-Based News Verification</h1>
+    <p class="muted" style="margin:0 0 1.25rem;">Inspect EXIF metadata, compute perceptual hashes (pHash / dHash / aHash), and check for reused or resized copies.</p>
+
+    <div class="card">
+      <div id="img-err" class="alert alert-error hidden"></div>
+      <form id="img-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="img-file">Upload Image (JPEG, PNG, WEBP, GIF — max 10 MB)</label>
+            <input class="input" id="img-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required />
+            <div id="preview-wrap" class="mt-2 hidden">
+              <img id="img-preview" alt="Preview" style="max-height:220px;border-radius:10px;border:1px solid var(--slate-200);" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="img-url">Optional Public Image URL (for Google Fact Check Image Search)</label>
+            <input class="input" id="img-url" type="url" placeholder="https://example.com/photo.jpg" />
+            <div class="alert alert-info mt-2" style="font-size:0.84rem;margin-bottom:0;">
+              <strong>Important:</strong> Missing EXIF metadata does <em>not</em> prove an image is fake — messaging &amp; social apps strip metadata automatically.
+            </div>
+          </div>
+        </div>
+        <button id="img-btn" class="btn btn-primary btn-lg mt-1" type="submit">Inspect Image</button>
+      </form>
+    </div>
+
+    <section id="img-result" class="hidden mt-3">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+          <h2 style="margin:0;color:var(--navy-900);">Verification Report</h2>
+          <span id="reuse-badge" class="badge badge-green">—</span>
+        </div>
+        <p id="img-summary" class="muted mt-1"></p>
+        <div id="img-limits" class="alert alert-warn" style="font-size:0.84rem;"></div>
+      </div>
+
+      <div class="grid-2 mt-2">
+        <div class="card">
+          <h3>Technical &amp; EXIF Metadata</h3>
+          <div id="meta-table" class="table-wrap"></div>
+          <div id="meta-indicators" class="mt-2"></div>
+        </div>
+        <div class="card">
+          <h3>Perceptual Hashes &amp; Image Signals</h3>
+          <div id="hash-table" class="table-wrap"></div>
+          <h4 class="mt-2" style="margin-bottom:0.4rem;">Reuse / Similarity Matches</h4>
+          <div id="sim-matches"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    const fileInput = document.getElementById("img-file");
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      document.getElementById("img-preview").src = URL.createObjectURL(f);
+      document.getElementById("preview-wrap").classList.remove("hidden");
+    });
+
+    document.getElementById("img-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("img-err");
+      const btn = document.getElementById("img-btn");
+      err.classList.add("hidden");
+      const f = fileInput.files[0];
+      if (!f) return;
+
+      const fd = new FormData();
+      fd.append("file", f);
+      const u = document.getElementById("img-url").value.trim();
+      if (u) fd.append("image_url", u);
+
+      btn.disabled = true;
+      btn.textContent = "Inspecting...";
+      try {
+        const d = await TruthLens.apiFetch("/api/image-check", { method: "POST", body: fd });
+        document.getElementById("img-result").classList.remove("hidden");
+        const badge = document.getElementById("reuse-badge");
+        badge.className = `badge ${d.similarity.possible_reuse_detected ? "badge-amber" : "badge-green"}`;
+        badge.textContent = d.similarity.possible_reuse_detected ? "Possible Reuse Detected" : "No Local Duplicate Match";
+        document.getElementById("img-summary").textContent = d.summary;
+        document.getElementById("img-limits").textContent = d.limitations;
+
+        const m = d.metadata;
+        const exifRows = Object.entries(m.exif || {}).map(([k, v]) => `<tr><th>EXIF ${TruthLens.escapeHtml(k)}</th><td>${TruthLens.escapeHtml(v)}</td></tr>`).join("");
+        const gpsRow = m.gps ? `<tr><th>GPS</th><td>${TruthLens.escapeHtml(`${m.gps.latitude}, ${m.gps.longitude}`)}</td></tr>` : "";
+        document.getElementById("meta-table").innerHTML = `
+          <table>
+            <tr><th>Filename</th><td>${TruthLens.escapeHtml(m.filename)}</td></tr>
+            <tr><th>Format / Mode</th><td>${TruthLens.escapeHtml(m.format)} (${TruthLens.escapeHtml(m.mode)})</td></tr>
+            <tr><th>Dimensions</th><td>${m.width} × ${m.height} px</td></tr>
+            <tr><th>Size</th><td>${(m.file_size_bytes / 1024).toFixed(1)} KB</td></tr>
+            <tr><th>EXIF Present</th><td>${m.has_exif ? "Yes" : "No"}</td></tr>
+            ${exifRows}${gpsRow}
+          </table>`;
+        document.getElementById("meta-indicators").innerHTML = (m.indicators || [])
+          .map((t) => `<div class="alert alert-info" style="font-size:0.83rem;margin-bottom:0.5rem;">${TruthLens.escapeHtml(t)}</div>`)
+          .join("");
+
+        const h = d.hashes;
+        const fs = d.forensic_signals;
+        document.getElementById("hash-table").innerHTML = `
+          <table>
+            <tr><th>pHash</th><td><code>${TruthLens.escapeHtml(h.phash)}</code></td></tr>
+            <tr><th>dHash</th><td><code>${TruthLens.escapeHtml(h.dhash)}</code></td></tr>
+            <tr><th>aHash</th><td><code>${TruthLens.escapeHtml(h.ahash)}</code></td></tr>
+            <tr><th>Sharpness (Laplacian)</th><td>${fs.laplacian_sharpness}</td></tr>
+            <tr><th>ELA Mean / Max Delta</th><td>${fs.ela_mean_diff} / ${fs.ela_max_diff}</td></tr>
+          </table>
+          <p class="muted mt-1" style="font-size:0.78rem;">${TruthLens.escapeHtml(fs.interpretation)}</p>`;
+
+        const matches = d.similarity.matches || [];
+        document.getElementById("sim-matches").innerHTML = matches.length
+          ? matches.map((mt) => `
+              <div style="border:1px solid var(--slate-200);border-radius:8px;padding:0.65rem;margin-bottom:0.5rem;font-size:0.86rem;">
+                <strong>${TruthLens.escapeHtml(mt.label)}</strong> · <span class="badge badge-amber">${(mt.similarity_score * 100).toFixed(1)}% similar</span><br/>
+                <span class="muted">${TruthLens.escapeHtml(mt.match_type)} (Hamming distance ${mt.hamming_distance})</span>
+              </div>`).join("")
+          : `<p class="muted" style="font-size:0.88rem;">Compared against ${d.similarity.compared_against_count} prior image(s) — no close match found.</p>`;
+      } catch (e2) {
+        err.textContent = e2.message;
+        err.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Inspect Image";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — TruthLens AI</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">TL</span><span>TruthLens AI</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="analyze.html">Analyze News</a>
+        <a href="image-check.html">Image Check</a>
+        <a href="analytics.html">Analytics</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <main class="auth-wrap">
+    <div class="card">
+      <h2 style="margin:0 0 0.25rem;color:var(--navy-900);">Create your account</h2>
+      <p class="muted" style="margin:0 0 1.25rem;font-size:0.9rem;">Passwords are secured with Argon2id hashing — never stored in plaintext.</p>
+
+      <div id="signup-msg" class="alert alert-error hidden"></div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input class="input" id="full_name" type="text" required minlength="2" maxlength="120" placeholder="Vivek Maurya" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input class="input" id="email" type="email" required placeholder="you@college.edu" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password (min 8 chars)</label>
+          <input class="input" id="password" type="password" required minlength="8" maxlength="128" placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Confirm Password</label>
+          <input class="input" id="confirm_password" type="password" required minlength="8" maxlength="128" placeholder="••••••••" />
+        </div>
+        <button id="signup-btn" class="btn btn-primary" style="width:100%;" type="submit">Create Account</button>
+      </form>
+      <p class="muted mt-2" style="text-align:center;font-size:0.88rem;">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("signup-msg");
+      const btn = document.getElementById("signup-btn");
+      msg.classList.add("hidden");
+
+      const full_name = document.getElementById("full_name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm_password = document.getElementById("confirm_password").value;
+
+      if (password !== confirm_password) {
+        msg.textContent = "Passwords do not match.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      try {
+        const data = await TruthLens.apiFetch("/api/auth/signup", {
+          method: "POST",
+          body: JSON.stringify({ full_name, email, password, confirm_password }),
+        });
+        TruthLens.setSession(data.access_token, data.user);
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>

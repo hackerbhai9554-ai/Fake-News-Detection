@@ -1,0 +1,5 @@
+language,model,test_samples,accuracy,f1_macro,roc_auc,note
+English (LIAR2 claims),Logistic Regression,2288,0.6788,0.6648,0.7583,No leaky columns; includes borderline labels
+English (FakeNewsNet headlines),Linear SVM (Calibrated),1713,0.8103,0.7539,0.8532,"Unseen-publisher split, tuned thr=0.38"
+Hindi (LlamaLens full articles),Linear SVM (Calibrated),1814,0.9961,0.996,0.9999,Watch style-cue shortcuts (see audit!)
+Hindi (LlamaLens headlines only),Logistic Regression,1814,0.9515,0.9495,0.9884,Harder shortcut-reduced test

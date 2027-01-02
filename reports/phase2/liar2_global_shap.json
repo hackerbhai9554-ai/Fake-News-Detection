@@ -1,0 +1,192 @@
+{
+  "dataset": "liar2",
+  "model_name": "Logistic Regression",
+  "sample_size": 600,
+  "top_global_mean_abs_shap": [
+    {
+      "term": "percent",
+      "mean_abs_shap": 0.07005
+    },
+    {
+      "term": "state",
+      "mean_abs_shap": 0.05913
+    },
+    {
+      "term": "biden",
+      "mean_abs_shap": 0.04529
+    },
+    {
+      "term": "trump",
+      "mean_abs_shap": 0.04497
+    },
+    {
+      "term": "show",
+      "mean_abs_shap": 0.04133
+    },
+    {
+      "term": "say",
+      "mean_abs_shap": 0.03031
+    },
+    {
+      "term": "time",
+      "mean_abs_shap": 0.02922
+    },
+    {
+      "term": "american",
+      "mean_abs_shap": 0.02882
+    },
+    {
+      "term": "since",
+      "mean_abs_shap": 0.02755
+    },
+    {
+      "term": "year",
+      "mean_abs_shap": 0.02568
+    },
+    {
+      "term": "tax",
+      "mean_abs_shap": 0.02328
+    },
+    {
+      "term": "country",
+      "mean_abs_shap": 0.02303
+    },
+    {
+      "term": "three",
+      "mean_abs_shap": 0.02292
+    },
+    {
+      "term": "photo",
+      "mean_abs_shap": 0.02169
+    },
+    {
+      "term": "every",
+      "mean_abs_shap": 0.01835
+    }
+  ],
+  "top_fake_leaning_weights": [
+    {
+      "term": "biden",
+      "weight": 4.2353
+    },
+    {
+      "term": "vaccine",
+      "weight": 3.3924
+    },
+    {
+      "term": "show",
+      "weight": 2.9287
+    },
+    {
+      "term": "covid19",
+      "weight": 2.5623
+    },
+    {
+      "term": "arrested",
+      "weight": 2.5072
+    },
+    {
+      "term": "video",
+      "weight": 2.4439
+    },
+    {
+      "term": "photo",
+      "weight": 2.3145
+    },
+    {
+      "term": "trump",
+      "weight": 2.0779
+    },
+    {
+      "term": "tweeted",
+      "weight": 2.0466
+    },
+    {
+      "term": "photo show",
+      "weight": 2.0059
+    },
+    {
+      "term": "video show",
+      "weight": 1.9045
+    },
+    {
+      "term": "ukraine",
+      "weight": 1.8603
+    },
+    {
+      "term": "coronavirus",
+      "weight": 1.808
+    },
+    {
+      "term": "vaccinated",
+      "weight": 1.768
+    },
+    {
+      "term": "dead",
+      "weight": 1.7555
+    }
+  ],
+  "top_real_leaning_weights": [
+    {
+      "term": "percent",
+      "weight": -3.4602
+    },
+    {
+      "term": "since",
+      "weight": -2.5351
+    },
+    {
+      "term": "state",
+      "weight": -2.4328
+    },
+    {
+      "term": "american",
+      "weight": -2.1827
+    },
+    {
+      "term": "half",
+      "weight": -2.1699
+    },
+    {
+      "term": "nation",
+      "weight": -2.1624
+    },
+    {
+      "term": "average",
+      "weight": -2.0267
+    },
+    {
+      "term": "rate",
+      "weight": -2.0133
+    },
+    {
+      "term": "three",
+      "weight": -1.9886
+    },
+    {
+      "term": "georgia",
+      "weight": -1.9595
+    },
+    {
+      "term": "time",
+      "weight": -1.923
+    },
+    {
+      "term": "say donald",
+      "weight": -1.8513
+    },
+    {
+      "term": "million",
+      "weight": -1.7488
+    },
+    {
+      "term": "today",
+      "weight": -1.7294
+    },
+    {
+      "term": "country",
+      "weight": -1.7176
+    }
+  ],
+  "epistemic_note": "Highlighted words show which terms pushed THIS statistical ML model higher or lower on its Fake/Misleading score. They explain model behavior \u2014 they are NOT proof of misinformation or truth."
+}

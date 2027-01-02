@@ -1,0 +1,12 @@
+Dataset: LIAR2
+Model: Logistic Regression (calibrated=True)
+Test samples: 2288
+
+                            precision    recall  f1-score   support
+
+Class 0 (Real/Mostly True)     0.6381    0.5598    0.5964       970
+ Class 1 (Fake/Misleading)     0.7029    0.7663    0.7332      1318
+
+                  accuracy                         0.6788      2288
+                 macro avg     0.6705    0.6631    0.6648      2288
+              weighted avg     0.6754    0.6788    0.6752      2288

@@ -1,0 +1,205 @@
+{
+  "dataset": "fakenewsnet",
+  "sample_size": 2464,
+  "note": "Unsupervised methods are strictly exploratory (topic discovery, clustering, near-duplicates, outliers) \u2014 never Fake/Real verdicts.",
+  "kmeans": {
+    "silhouette_by_k": {
+      "4": 0.0291,
+      "5": 0.0334,
+      "6": 0.0432,
+      "8": 0.0553
+    },
+    "best_k": 8,
+    "best_silhouette": 0.0553,
+    "cluster_sizes": {
+      "cluster_0": 934,
+      "cluster_1": 522,
+      "cluster_2": 180,
+      "cluster_3": 342,
+      "cluster_4": 85,
+      "cluster_5": 105,
+      "cluster_6": 109,
+      "cluster_7": 187
+    },
+    "top_terms": {
+      "cluster_0": [
+        "new",
+        "justin",
+        "jennifer",
+        "baby",
+        "worth",
+        "selena",
+        "net"
+      ],
+      "cluster_1": [
+        "star",
+        "photo",
+        "divorce",
+        "jackson",
+        "michael",
+        "john",
+        "birthday"
+      ],
+      "cluster_2": [
+        "say",
+        "not",
+        "tom",
+        "de",
+        "josh",
+        "report",
+        "josh duhamel"
+      ],
+      "cluster_3": [
+        "reveals",
+        "tv",
+        "best",
+        "2018",
+        "bachelor",
+        "make",
+        "winter"
+      ],
+      "cluster_4": [
+        "meghan",
+        "markle",
+        "meghan markle",
+        "prince",
+        "royal",
+        "harry",
+        "prince harry"
+      ],
+      "cluster_5": [
+        "season",
+        "premiere",
+        "end",
+        "finale",
+        "canceled",
+        "the",
+        "renewed"
+      ],
+      "cluster_6": [
+        "award",
+        "2017",
+        "music",
+        "music award",
+        "winner",
+        "2018",
+        "award 2017"
+      ],
+      "cluster_7": [
+        "kardashian",
+        "jenner",
+        "kim",
+        "kim kardashian",
+        "kylie",
+        "kylie jenner",
+        "khloe"
+      ]
+    }
+  },
+  "dbscan": {
+    "eps": 0.35,
+    "min_samples": 10,
+    "clusters_found": 2,
+    "outlier_count": 148,
+    "outlier_fraction": 0.0601
+  },
+  "agglomerative": {
+    "subset_size": 1200,
+    "n_clusters": 8,
+    "silhouette": 0.0615
+  },
+  "pca_2d_explained_variance": [
+    0.0376,
+    0.0326
+  ],
+  "lda_topics": {
+    "topic_0": [
+      "photo",
+      "meghan",
+      "selena",
+      "kardashian",
+      "video",
+      "markle",
+      "gomez",
+      "star"
+    ],
+    "topic_1": [
+      "award",
+      "split",
+      "see",
+      "kid",
+      "worth",
+      "watch",
+      "music",
+      "report"
+    ],
+    "topic_2": [
+      "first",
+      "star",
+      "get",
+      "new",
+      "baby",
+      "time",
+      "look",
+      "give"
+    ],
+    "topic_3": [
+      "jennifer",
+      "2018",
+      "angelina",
+      "tv",
+      "brad",
+      "jolie",
+      "pitt",
+      "best"
+    ],
+    "topic_4": [
+      "jenner",
+      "season",
+      "scott",
+      "kylie",
+      "taylor",
+      "date",
+      "swift",
+      "new"
+    ],
+    "topic_5": [
+      "kardashian",
+      "kim",
+      "prince",
+      "justin",
+      "kate",
+      "trump",
+      "harry",
+      "bieber"
+    ]
+  },
+  "near_duplicate_pairs_found": 5,
+  "near_duplicate_examples": [
+    {
+      "similarity": 0.8162,
+      "text_a": "Eva Mendes Gives Ryan Gosling Ultimatum, Rumor",
+      "text_b": "Rumor Bust! Ryan Gosling and Eva Mendes Are Not Breaking Up"
+    },
+    {
+      "similarity": 0.8074,
+      "text_a": "Megyn Kelly Claps Back at Jane Fonda Over Plastic Surgery Question, References 'Hanoi Jane'",
+      "text_b": "Megyn Kelly Slams Jane Fonda After Actress Shades Her Over Plastic Surgery Question"
+    },
+    {
+      "similarity": 0.826,
+      "text_a": "The 95 most candid photos of Prince Harry, Meghan Markle, Prince William, and Kate Middleton from 2017 and 2018",
+      "text_b": "Prince Harry and Meghan Markle Will Be Neighbors with Prince William and Kate Middleton"
+    },
+    {
+      "similarity": 0.8522,
+      "text_a": "Remarks by the President on Responsible Homeownership",
+      "text_b": "Remarks by the President at the Associated Press Luncheon"
+    },
+    {
+      "similarity": 0.823,
+      "text_a": "\u2018Ladies of London\u2019 Star Annabelle Neilson\u2019s Cause of Death Revealed",
+      "text_b": "'Home Alone' Star John Heard's Cause of Death Revealed"
+    }
+  ]
+}

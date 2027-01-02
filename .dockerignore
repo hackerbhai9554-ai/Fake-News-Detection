@@ -1,0 +1,13 @@
+.venv/
+.nltk_data/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+datasets/english/raw/
+datasets/hindi/raw/
+.git/
+.DS_Store

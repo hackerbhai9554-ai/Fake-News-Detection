@@ -1,0 +1,192 @@
+{
+  "dataset": "fakenewsnet",
+  "model_name": "Linear SVM (Calibrated)",
+  "sample_size": 600,
+  "top_global_mean_abs_shap": [
+    {
+      "term": "trump",
+      "mean_abs_shap": 0.08005
+    },
+    {
+      "term": "rumor",
+      "mean_abs_shap": 0.04295
+    },
+    {
+      "term": "award",
+      "mean_abs_shap": 0.03506
+    },
+    {
+      "term": "jenner",
+      "mean_abs_shap": 0.03366
+    },
+    {
+      "term": "star",
+      "mean_abs_shap": 0.02902
+    },
+    {
+      "term": "kardashian",
+      "mean_abs_shap": 0.02858
+    },
+    {
+      "term": "dating",
+      "mean_abs_shap": 0.02792
+    },
+    {
+      "term": "best",
+      "mean_abs_shap": 0.02694
+    },
+    {
+      "term": "report",
+      "mean_abs_shap": 0.02594
+    },
+    {
+      "term": "pregnant",
+      "mean_abs_shap": 0.02569
+    },
+    {
+      "term": "brad",
+      "mean_abs_shap": 0.02497
+    },
+    {
+      "term": "open",
+      "mean_abs_shap": 0.02436
+    },
+    {
+      "term": "jennifer",
+      "mean_abs_shap": 0.02429
+    },
+    {
+      "term": "aniston",
+      "mean_abs_shap": 0.02349
+    },
+    {
+      "term": "kim",
+      "mean_abs_shap": 0.02268
+    }
+  ],
+  "top_fake_leaning_weights": [
+    {
+      "term": "trump",
+      "weight": 5.0341
+    },
+    {
+      "term": "breaking",
+      "weight": 4.5053
+    },
+    {
+      "term": "kanye",
+      "weight": 3.8924
+    },
+    {
+      "term": "report",
+      "weight": 3.8259
+    },
+    {
+      "term": "brad",
+      "weight": 3.7004
+    },
+    {
+      "term": "celebrity react",
+      "weight": 3.5875
+    },
+    {
+      "term": "beyonce",
+      "weight": 3.5397
+    },
+    {
+      "term": "weekly",
+      "weight": 3.5155
+    },
+    {
+      "term": "gwen",
+      "weight": 3.4695
+    },
+    {
+      "term": "caitlyn",
+      "weight": 3.4228
+    },
+    {
+      "term": "paris jackson",
+      "weight": 3.4184
+    },
+    {
+      "term": "pattinson",
+      "weight": 3.3233
+    },
+    {
+      "term": "rumor",
+      "weight": 3.2855
+    },
+    {
+      "term": "jealous",
+      "weight": 3.1764
+    },
+    {
+      "term": "jenner",
+      "weight": 3.0829
+    }
+  ],
+  "top_real_leaning_weights": [
+    {
+      "term": "award",
+      "weight": -3.3986
+    },
+    {
+      "term": "suit",
+      "weight": -2.6943
+    },
+    {
+      "term": "season",
+      "weight": -2.6585
+    },
+    {
+      "term": "best",
+      "weight": -2.6491
+    },
+    {
+      "term": "beach",
+      "weight": -2.5575
+    },
+    {
+      "term": "celebrates",
+      "weight": -2.4554
+    },
+    {
+      "term": "cardi",
+      "weight": -2.3713
+    },
+    {
+      "term": "vacation",
+      "weight": -2.3378
+    },
+    {
+      "term": "candid",
+      "weight": -2.3373
+    },
+    {
+      "term": "open",
+      "weight": -2.274
+    },
+    {
+      "term": "outfit",
+      "weight": -2.2614
+    },
+    {
+      "term": "birthday",
+      "weight": -2.2131
+    },
+    {
+      "term": "beauty",
+      "weight": -2.1898
+    },
+    {
+      "term": "explains",
+      "weight": -2.1336
+    },
+    {
+      "term": "favorite",
+      "weight": -2.0911
+    }
+  ],
+  "epistemic_note": "Highlighted words show which terms pushed THIS statistical ML model higher or lower on its Fake/Misleading score. They explain model behavior \u2014 they are NOT proof of misinformation or truth."
+}

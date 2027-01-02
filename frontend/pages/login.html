@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — TruthLens AI</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">TL</span><span>TruthLens AI</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="analyze.html">Analyze News</a>
+        <a href="image-check.html">Image Check</a>
+        <a href="analytics.html">Analytics</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <main class="auth-wrap">
+    <div class="card">
+      <h2 style="margin:0 0 0.25rem;color:var(--navy-900);">Welcome back</h2>
+      <p class="muted" style="margin:0 0 1.25rem;font-size:0.9rem;">Sign in to save analyses and view your personal verification dashboard.</p>
+
+      <div id="login-msg" class="alert alert-error hidden"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input class="input" id="email" type="email" required placeholder="you@college.edu" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input class="input" id="password" type="password" required placeholder="••••••••" />
+        </div>
+        <button id="login-btn" class="btn btn-primary" style="width:100%;" type="submit">Sign In</button>
+      </form>
+      <p class="muted mt-2" style="text-align:center;font-size:0.88rem;">
+        New to TruthLens AI? <a href="signup.html">Create an account</a>
+      </p>
+      <div class="alert alert-info mt-2" style="margin-bottom:0;font-size:0.82rem;">
+        <strong>Password recovery note:</strong> Local dev mode does not configure an SMTP mail server. In production, password reset links should be sent over verified email tokens.
+      </div>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("login-msg");
+      const btn = document.getElementById("login-btn");
+      msg.classList.add("hidden");
+
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        const data = await TruthLens.apiFetch("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value,
+          }),
+        });
+        TruthLens.setSession(data.access_token, data.user);
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

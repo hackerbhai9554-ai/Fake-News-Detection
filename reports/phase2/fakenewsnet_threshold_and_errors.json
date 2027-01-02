@@ -1,0 +1,85 @@
+{
+  "dataset": "fakenewsnet",
+  "model_name": "Linear SVM (Calibrated)",
+  "optimal_val_threshold": 0.38,
+  "test_at_0_50": {
+    "threshold": 0.5,
+    "accuracy": 0.8103,
+    "precision_fake": 0.7832,
+    "recall_fake": 0.46,
+    "f1_fake": 0.5796,
+    "f1_macro": 0.7285,
+    "false_positive_rate": 0.0506,
+    "false_negative_rate": 0.54,
+    "confusion_matrix": {
+      "tn": 1164,
+      "fp": 62,
+      "fn": 263,
+      "tp": 224
+    }
+  },
+  "test_at_tuned": {
+    "threshold": 0.38,
+    "accuracy": 0.8103,
+    "precision_fake": 0.6995,
+    "recall_fake": 0.5832,
+    "f1_fake": 0.6361,
+    "f1_macro": 0.7539,
+    "false_positive_rate": 0.0995,
+    "false_negative_rate": 0.4168,
+    "confusion_matrix": {
+      "tn": 1104,
+      "fp": 122,
+      "fn": 203,
+      "tp": 284
+    }
+  },
+  "uncertainty_analysis": {
+    "band": [
+      0.28,
+      0.48
+    ],
+    "uncertain_fraction": 0.1401,
+    "uncertain_count": 240,
+    "confident_accuracy": 0.8547,
+    "uncertain_accuracy": 0.5375
+  },
+  "error_slices": {
+    "by_length": [
+      {
+        "bucket": "short (<=8w)",
+        "count": 340,
+        "accuracy": 0.7559,
+        "avg_prob_fake": 0.2469
+      },
+      {
+        "bucket": "medium (9-18w)",
+        "count": 1307,
+        "accuracy": 0.8225,
+        "avg_prob_fake": 0.2614
+      },
+      {
+        "bucket": "long (>18w)",
+        "count": 66,
+        "accuracy": 0.8485,
+        "avg_prob_fake": 0.2273
+      }
+    ],
+    "by_sub_source": [
+      {
+        "sub_source": "gossipcop",
+        "count": 1563,
+        "fake_rate": 0.2642,
+        "accuracy": 0.8317,
+        "f1_macro": 0.7748
+      },
+      {
+        "sub_source": "politifact",
+        "count": 150,
+        "fake_rate": 0.4933,
+        "accuracy": 0.5867,
+        "f1_macro": 0.5643
+      }
+    ]
+  }
+}

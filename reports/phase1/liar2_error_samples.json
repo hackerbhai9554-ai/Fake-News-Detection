@@ -1,0 +1,105 @@
+{
+  "dataset": "liar2",
+  "false_positives_count": 427,
+  "false_negatives_count": 308,
+  "top_confident_false_positives": [
+    {
+      "text": "Says a YouTube video shows Thomas DiMassimo, the man who rushed Trump at an Ohio rally, \"dragging the American flag on the ground like it was a piece of garbage.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9236
+    },
+    {
+      "text": "My company was building the Keystone Pipeline when (President Joe) Biden canceled it.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9141
+    },
+    {
+      "text": "The average hospital stay for a case of COVID-19 costs about $17,064. The vaccine is free.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9101
+    },
+    {
+      "text": "Images show COVID-19 victims being buried in mass graves in New York City.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9088
+    },
+    {
+      "text": "Former President Donald Trump \"instructed all the governors to shut down\" because of the COVID-19 pandemic.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9058
+    },
+    {
+      "text": "Most (immigrants) do show up in court.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8843
+    },
+    {
+      "text": "Say\u00a0video \"shows massive alligator strolling across Florida golf course.",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.879
+    },
+    {
+      "text": "Says researchers found a \"fabric that kills coronaviruses",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8622
+    }
+  ],
+  "top_confident_false_negatives": [
+    {
+      "text": "I also voted 98 percent of the time with Republicans in the Oregon Legislature.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.1008
+    },
+    {
+      "text": "One out of every three students currently today is ready for college before they go there.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.1054
+    },
+    {
+      "text": "The state of Ohio has one of the lowest unemployment rates in the nation right now and is leading the pack in terms of job creation.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.1159
+    },
+    {
+      "text": "The average rate of fraud\" in the Earned Income Tax Credit, Medicare, Medicaid and food stamps programs \"is 20 to 25 percent.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.1212
+    },
+    {
+      "text": "The WIC program \"is an incredibly cost effective program, serving nearly 10 million Americans each year and costing less than $100 per person. In my district, more than 18 percent of residents suffer from food insecurity and depend on WIC to make ends meet.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.127
+    },
+    {
+      "text": "Under Gov. Rick Perry's leadership [Texas] has created more jobs over the last decade than the rest of the states combined.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.1334
+    },
+    {
+      "text": "Says the Austin school district \"enjoys the highest per-student funding of all large Texas districts\" even after forwarding tax revenue to the state.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.1422
+    },
+    {
+      "text": "This is the first time in the history that we've had the raising of a debt limit also with spending cuts.",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.15
+    }
+  ]
+}

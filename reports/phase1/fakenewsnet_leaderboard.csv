@@ -1,0 +1,9 @@
+model,features,cv_f1_macro,val_f1_macro,test_accuracy,test_precision_fake,test_recall_fake,test_f1_fake,test_f1_macro,test_roc_auc,test_brier,fit_seconds
+Logistic Regression,tfidf,0.76,0.7651,0.7939,0.6264,0.6817,0.6529,0.7532,0.8567,0.1429,1.06
+Multinomial Naive Bayes,tfidf,0.7342,0.7443,0.8144,0.8118,0.4517,0.5805,0.7306,0.8645,0.1314,0.15
+Linear SVM (Calibrated),tfidf,0.7362,0.7655,0.8103,0.7832,0.46,0.5796,0.7285,0.8532,0.1317,0.25
+XGBoost (SVD),svd,0.7272,0.7282,0.77,0.5872,0.6427,0.6137,0.725,0.8149,0.1594,3.4
+Random Forest,tfidf,0.7257,0.7273,0.7858,0.6429,0.5544,0.5954,0.7248,0.8112,0.1963,3.92
+K-Nearest Neighbors,tfidf,0.7182,0.7301,0.7963,0.7315,0.4476,0.5554,0.7116,0.8219,0.1447,3.96
+Gradient Boosting (SVD),svd,0.696,0.7156,0.8021,0.796,0.4086,0.54,0.707,0.8126,0.1471,164.49
+Decision Tree,tfidf,0.6902,0.6901,0.77,0.634,0.4517,0.5276,0.6878,0.6847,0.1981,0.54

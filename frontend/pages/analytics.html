@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Benchmarks — TruthLens AI</title>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">TL</span><span>TruthLens AI</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="analyze.html">Analyze News</a>
+        <a href="image-check.html">Image Check</a>
+        <a href="analytics.html" class="active">Analytics</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html">History</a>
+      </div>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin:0 0 0.25rem;color:var(--navy-900);">Analytics &amp; Model Performance</h1>
+    <p class="muted" style="margin:0 0 1.25rem;">Every benchmark below is loaded live from SQLite (`model_performance` table) seeded with real measured test results — zero fabricated numbers.</p>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Held-Out Test Benchmark Comparison</h3>
+        <div class="tabs" style="margin:0;">
+          <button class="tab-btn active" data-ds="liar2" type="button">LIAR2 (EN Claims)</button>
+          <button class="tab-btn" data-ds="fakenewsnet" type="button">FakeNewsNet (Unseen Pubs)</button>
+          <button class="tab-btn" data-ds="hindi_full" type="button">Hindi (LlamaLens*)</button>
+        </div>
+      </div>
+
+      <div id="hindi-note" class="alert alert-warn hidden" style="font-size:0.84rem;">
+        <strong>Dataset Audit Caveat:</strong> In <code>QCRI/LlamaLens-Hindi</code>, <em>Fake</em> records are predominantly fact-check/debunk articles paired with regular <em>Real</em> news articles. High accuracy (~0.996) partly reflects debunking-style cues (<code>बूम</code>, <code>वायरल</code>, <code>फर्जी</code>, <code>दावा</code>).
+      </div>
+
+      <div style="height:330px;">
+        <canvas id="bench-chart"></canvas>
+      </div>
+
+      <div class="table-wrap mt-3">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th><th>Accuracy</th><th>Precision (Fake)</th><th>Recall (Fake)</th><th>F1-Macro</th><th>ROC-AUC</th><th>Brier</th>
+            </tr>
+          </thead>
+          <tbody id="bench-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="user-charts-section" class="grid-3 mt-3 hidden">
+      <div class="card">
+        <h3>Prediction Distribution</h3>
+        <canvas id="pred-chart"></canvas>
+      </div>
+      <div class="card">
+        <h3>Language Distribution</h3>
+        <canvas id="lang-chart-a"></canvas>
+      </div>
+      <div class="card">
+        <h3>Daily Analysis Trend</h3>
+        <canvas id="trend-chart"></canvas>
+      </div>
+    </div>
+    <div id="guest-note" class="alert alert-info mt-3 hidden">
+      <a href="login.html">Sign in</a> to unlock your personal prediction, language, and trend analytics charts.
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    let allDatasets = {};
+    let benchChart = null;
+
+    function renderDataset(dsKey) {
+      const rows = allDatasets[dsKey] || [];
+      document.getElementById("hindi-note").classList.toggle("hidden", dsKey !== "hindi_full");
+      document.getElementById("bench-body").innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${TruthLens.escapeHtml(r.model_name)}</strong></td>
+          <td>${r.accuracy.toFixed(4)}</td>
+          <td>${r.precision.toFixed(4)}</td>
+          <td>${r.recall.toFixed(4)}</td>
+          <td><strong>${r.f1_score.toFixed(4)}</strong></td>
+          <td>${r.roc_auc.toFixed(4)}</td>
+          <td>${r.brier_score.toFixed(4)}</td>
+        </tr>`).join("");
+
+      if (typeof Chart === "undefined") return;
+      if (benchChart) benchChart.destroy();
+      benchChart = new Chart(document.getElementById("bench-chart"), {
+        type: "bar",
+        data: {
+          labels: rows.map((r) => r.model_name),
+          datasets: [
+            { label: "Accuracy", data: rows.map((r) => r.accuracy), backgroundColor: "#2563eb" },
+            { label: "F1-Macro", data: rows.map((r) => r.f1_score), backgroundColor: "#06b6d4" },
+            { label: "ROC-AUC", data: rows.map((r) => r.roc_auc), backgroundColor: "#0b1f3a" },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 0.4, max: 1.0 } },
+          plugins: { legend: { position: "bottom" } },
+        },
+      });
+    }
+
+    document.querySelectorAll("[data-ds]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ds]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDataset(btn.dataset.ds);
+      });
+    });
+
+    (async () => {
+      const perf = await TruthLens.apiFetch("/api/model-performance");
+      allDatasets = perf.datasets || {};
+      renderDataset("liar2");
+
+      if (!TruthLens.getToken()) {
+        document.getElementById("guest-note").classList.remove("hidden");
+        return;
+      }
+      try {
+        const d = await TruthLens.apiFetch("/api/dashboard");
+        document.getElementById("user-charts-section").classList.remove("hidden");
+        if (typeof Chart === "undefined") return;
+
+        const pk = Object.keys(d.prediction_distribution);
+        new Chart(document.getElementById("pred-chart"), {
+          type: "doughnut",
+          data: { labels: pk, datasets: [{ data: pk.map((k) => d.prediction_distribution[k]), backgroundColor: ["#dc2626", "#16a34a", "#f59e0b"] }] },
+          options: { plugins: { legend: { position: "bottom" } } },
+        });
+        const lk = Object.keys(d.language_distribution);
+        new Chart(document.getElementById("lang-chart-a"), {
+          type: "pie",
+          data: { labels: lk.map((k) => k.toUpperCase()), datasets: [{ data: lk.map((k) => d.language_distribution[k]), backgroundColor: ["#2563eb", "#06b6d4", "#8b5cf6"] }] },
+          options: { plugins: { legend: { position: "bottom" } } },
+        });
+        const tk = Object.keys(d.daily_trend);
+        new Chart(document.getElementById("trend-chart"), {
+          type: "line",
+          data: { labels: tk, datasets: [{ label: "Analyses", data: tk.map((k) => d.daily_trend[k]), borderColor: "#2563eb", tension: 0.3, fill: true, backgroundColor: "rgba(37,99,235,0.12)" }] },
+          options: { plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
+        });
+      } catch {
+        document.getElementById("guest-note").classList.remove("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>

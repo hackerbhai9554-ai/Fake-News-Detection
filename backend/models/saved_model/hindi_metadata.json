@@ -1,0 +1,806 @@
+{
+  "version": "hindi_v1_20270101T155511Z",
+  "dataset": "llamalens_hindi",
+  "license": "CC-BY-NC-SA-4.0",
+  "trained_at_utc": "20270101T155511Z",
+  "selected_model": "Linear SVM (Calibrated)",
+  "feature_mode": "hybrid_word_char_tfidf (tfidf)",
+  "calibrated": true,
+  "decision_threshold": 0.5,
+  "uncertainty_band": [
+    0.4,
+    0.6
+  ],
+  "label_names": {
+    "0": "Real Hindi News Pattern",
+    "1": "Fake / Fact-Check Pattern (see domain caveat!)"
+  },
+  "domain_caveat": "LlamaLens-Hindi 'fake-news' labels fact-check/debunk articles as Fake and regular news articles as Real. High test accuracy therefore partly reflects debunking style cues (e.g. 'दावा', 'हक़ीक़त', 'वायरल'). Always pair with real fact-checking!",
+  "train_samples": 8320,
+  "valid_samples": 966,
+  "test_samples": 1814,
+  "final_test_metrics": {
+    "accuracy": 0.9961,
+    "precision_fake": 0.9986,
+    "recall_fake": 0.9917,
+    "f1_fake": 0.9952,
+    "f1_macro": 0.996,
+    "roc_auc": 0.9999,
+    "brier_score": 0.0034,
+    "confusion_matrix": {
+      "tn": 1086,
+      "fp": 1,
+      "fn": 6,
+      "tp": 721
+    }
+  },
+  "shortcut_audit_full": {
+    "top_fake_leaning_words": [
+      {
+        "word": "बूम",
+        "weight": 1.9024
+      },
+      {
+        "word": "वायरल",
+        "weight": 1.8186
+      },
+      {
+        "word": "फर्जी",
+        "weight": 1.764
+      },
+      {
+        "word": "उपलब्ध नहीं",
+        "weight": 1.6997
+      },
+      {
+        "word": "मीडिया",
+        "weight": 1.5761
+      },
+      {
+        "word": "दावा",
+        "weight": 1.4732
+      },
+      {
+        "word": "दावे",
+        "weight": 1.4497
+      },
+      {
+        "word": "उपलब्ध",
+        "weight": 1.4291
+      },
+      {
+        "word": "बॉडी",
+        "weight": 1.3812
+      },
+      {
+        "word": "वीडियो",
+        "weight": 1.3704
+      },
+      {
+        "word": "स्रोत",
+        "weight": 1.3548
+      },
+      {
+        "word": "पोस्ट",
+        "weight": 1.3538
+      }
+    ],
+    "top_real_leaning_words": [
+      {
+        "word": "कॉन्ग्रेस",
+        "weight": -0.9879
+      },
+      {
+        "word": "बता दें",
+        "weight": -0.9464
+      },
+      {
+        "word": "बता",
+        "weight": -0.8548
+      },
+      {
+        "word": "दें",
+        "weight": -0.8446
+      },
+      {
+        "word": "प्रतिशत",
+        "weight": -0.7296
+      },
+      {
+        "word": "लेकर",
+        "weight": -0.5932
+      },
+      {
+        "word": "तथा",
+        "weight": -0.5846
+      },
+      {
+        "word": "मामले",
+        "weight": -0.5807
+      },
+      {
+        "word": "दिप्रिंट",
+        "weight": -0.5684
+      },
+      {
+        "word": "राशि",
+        "weight": -0.5661
+      },
+      {
+        "word": "आता",
+        "weight": -0.561
+      },
+      {
+        "word": "आज",
+        "weight": -0.5401
+      }
+    ]
+  },
+  "shortcut_audit_headline": {
+    "top_fake_leaning_words": [
+      {
+        "word": "सच",
+        "weight": 4.5821
+      },
+      {
+        "word": "फर्जी",
+        "weight": 2.811
+      },
+      {
+        "word": "रूप",
+        "weight": 2.7428
+      },
+      {
+        "word": "वीडियो",
+        "weight": 2.679
+      },
+      {
+        "word": "वायरल",
+        "weight": 2.5241
+      },
+      {
+        "word": "क्या",
+        "weight": 2.5188
+      },
+      {
+        "word": "नहीं",
+        "weight": 2.5078
+      },
+      {
+        "word": "तस्वीर",
+        "weight": 2.1449
+      },
+      {
+        "word": "गलत",
+        "weight": 2.0244
+      },
+      {
+        "word": "दावे",
+        "weight": 1.9707
+      },
+      {
+        "word": "फेसबुक",
+        "weight": 1.9288
+      },
+      {
+        "word": "सच्चाई",
+        "weight": 1.8945
+      }
+    ],
+    "top_real_leaning_words": [
+      {
+        "word": "बोले",
+        "weight": -1.554
+      },
+      {
+        "word": "अब",
+        "weight": -1.4316
+      },
+      {
+        "word": "वीडियो वायरल",
+        "weight": -1.2469
+      },
+      {
+        "word": "आज",
+        "weight": -1.2457
+      },
+      {
+        "word": "सुशांत",
+        "weight": -1.1816
+      },
+      {
+        "word": "रिया",
+        "weight": -1.1507
+      },
+      {
+        "word": "जानिए",
+        "weight": -1.1348
+      },
+      {
+        "word": "कॉन्ग्रेस",
+        "weight": -1.1335
+      },
+      {
+        "word": "नए",
+        "weight": -1.0318
+      },
+      {
+        "word": "काम",
+        "weight": -1.0162
+      },
+      {
+        "word": "साल",
+        "weight": -0.989
+      },
+      {
+        "word": "होगी",
+        "weight": -0.9566
+      }
+    ]
+  },
+  "model_path": "backend/models/saved_model/hindi_best_model.joblib",
+  "comparison_full": [
+    {
+      "model_name": "Logistic Regression",
+      "features": "tfidf",
+      "fit_seconds": 0.46,
+      "valid": {
+        "accuracy": 0.9928,
+        "precision_fake": 0.9907,
+        "recall_fake": 0.993,
+        "f1_fake": 0.9919,
+        "f1_macro": 0.9927,
+        "roc_auc": 0.9997,
+        "brier_score": 0.0083,
+        "confusion_matrix": {
+          "tn": 532,
+          "fp": 4,
+          "fn": 3,
+          "tp": 427
+        }
+      },
+      "test": {
+        "accuracy": 0.9934,
+        "precision_fake": 0.9986,
+        "recall_fake": 0.9849,
+        "f1_fake": 0.9917,
+        "f1_macro": 0.9931,
+        "roc_auc": 0.9997,
+        "brier_score": 0.008,
+        "confusion_matrix": {
+          "tn": 1086,
+          "fp": 1,
+          "fn": 11,
+          "tp": 716
+        }
+      }
+    },
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "features": "tfidf",
+      "fit_seconds": 0.02,
+      "valid": {
+        "accuracy": 0.912,
+        "precision_fake": 0.835,
+        "recall_fake": 1.0,
+        "f1_fake": 0.9101,
+        "f1_macro": 0.912,
+        "roc_auc": 0.9991,
+        "brier_score": 0.0778,
+        "confusion_matrix": {
+          "tn": 451,
+          "fp": 85,
+          "fn": 0,
+          "tp": 430
+        }
+      },
+      "test": {
+        "accuracy": 0.9096,
+        "precision_fake": 0.8159,
+        "recall_fake": 1.0,
+        "f1_fake": 0.8986,
+        "f1_macro": 0.9085,
+        "roc_auc": 0.9995,
+        "brier_score": 0.075,
+        "confusion_matrix": {
+          "tn": 923,
+          "fp": 164,
+          "fn": 0,
+          "tp": 727
+        }
+      }
+    },
+    {
+      "model_name": "Linear SVM (Calibrated)",
+      "features": "tfidf",
+      "fit_seconds": 0.75,
+      "valid": {
+        "accuracy": 0.9928,
+        "precision_fake": 0.9862,
+        "recall_fake": 0.9977,
+        "f1_fake": 0.9919,
+        "f1_macro": 0.9927,
+        "roc_auc": 0.9998,
+        "brier_score": 0.0054,
+        "confusion_matrix": {
+          "tn": 530,
+          "fp": 6,
+          "fn": 1,
+          "tp": 429
+        }
+      },
+      "test": {
+        "accuracy": 0.9961,
+        "precision_fake": 0.9986,
+        "recall_fake": 0.9917,
+        "f1_fake": 0.9952,
+        "f1_macro": 0.996,
+        "roc_auc": 0.9999,
+        "brier_score": 0.0034,
+        "confusion_matrix": {
+          "tn": 1086,
+          "fp": 1,
+          "fn": 6,
+          "tp": 721
+        }
+      }
+    },
+    {
+      "model_name": "Decision Tree",
+      "features": "tfidf",
+      "fit_seconds": 13.79,
+      "valid": {
+        "accuracy": 0.9741,
+        "precision_fake": 0.9677,
+        "recall_fake": 0.9744,
+        "f1_fake": 0.971,
+        "f1_macro": 0.9738,
+        "roc_auc": 0.9839,
+        "brier_score": 0.0214,
+        "confusion_matrix": {
+          "tn": 522,
+          "fp": 14,
+          "fn": 11,
+          "tp": 419
+        }
+      },
+      "test": {
+        "accuracy": 0.9824,
+        "precision_fake": 0.982,
+        "recall_fake": 0.9739,
+        "f1_fake": 0.9779,
+        "f1_macro": 0.9816,
+        "roc_auc": 0.9887,
+        "brier_score": 0.0155,
+        "confusion_matrix": {
+          "tn": 1074,
+          "fp": 13,
+          "fn": 19,
+          "tp": 708
+        }
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "features": "tfidf",
+      "fit_seconds": 2.99,
+      "valid": {
+        "accuracy": 0.9886,
+        "precision_fake": 0.9794,
+        "recall_fake": 0.9953,
+        "f1_fake": 0.9873,
+        "f1_macro": 0.9885,
+        "roc_auc": 0.9995,
+        "brier_score": 0.013,
+        "confusion_matrix": {
+          "tn": 527,
+          "fp": 9,
+          "fn": 2,
+          "tp": 428
+        }
+      },
+      "test": {
+        "accuracy": 0.9939,
+        "precision_fake": 0.9931,
+        "recall_fake": 0.9917,
+        "f1_fake": 0.9924,
+        "f1_macro": 0.9937,
+        "roc_auc": 0.9997,
+        "brier_score": 0.0114,
+        "confusion_matrix": {
+          "tn": 1082,
+          "fp": 5,
+          "fn": 6,
+          "tp": 721
+        }
+      }
+    },
+    {
+      "model_name": "K-Nearest Neighbors",
+      "features": "tfidf",
+      "fit_seconds": 0.04,
+      "valid": {
+        "accuracy": 0.9803,
+        "precision_fake": 0.9618,
+        "recall_fake": 0.9953,
+        "f1_fake": 0.9783,
+        "f1_macro": 0.9802,
+        "roc_auc": 0.9989,
+        "brier_score": 0.0173,
+        "confusion_matrix": {
+          "tn": 519,
+          "fp": 17,
+          "fn": 2,
+          "tp": 428
+        }
+      },
+      "test": {
+        "accuracy": 0.9813,
+        "precision_fake": 0.9714,
+        "recall_fake": 0.9821,
+        "f1_fake": 0.9767,
+        "f1_macro": 0.9805,
+        "roc_auc": 0.9956,
+        "brier_score": 0.0169,
+        "confusion_matrix": {
+          "tn": 1066,
+          "fp": 21,
+          "fn": 13,
+          "tp": 714
+        }
+      }
+    },
+    {
+      "model_name": "Gradient Boosting (SVD)",
+      "features": "svd",
+      "fit_seconds": 24.72,
+      "valid": {
+        "accuracy": 0.9824,
+        "precision_fake": 0.9769,
+        "recall_fake": 0.9837,
+        "f1_fake": 0.9803,
+        "f1_macro": 0.9822,
+        "roc_auc": 0.9992,
+        "brier_score": 0.0107,
+        "confusion_matrix": {
+          "tn": 526,
+          "fp": 10,
+          "fn": 7,
+          "tp": 423
+        }
+      },
+      "test": {
+        "accuracy": 0.9857,
+        "precision_fake": 0.9916,
+        "recall_fake": 0.9725,
+        "f1_fake": 0.9819,
+        "f1_macro": 0.985,
+        "roc_auc": 0.9988,
+        "brier_score": 0.0104,
+        "confusion_matrix": {
+          "tn": 1081,
+          "fp": 6,
+          "fn": 20,
+          "tp": 707
+        }
+      }
+    },
+    {
+      "model_name": "XGBoost (SVD)",
+      "features": "svd",
+      "fit_seconds": 0.5,
+      "valid": {
+        "accuracy": 0.9917,
+        "precision_fake": 0.9907,
+        "recall_fake": 0.9907,
+        "f1_fake": 0.9907,
+        "f1_macro": 0.9916,
+        "roc_auc": 0.9996,
+        "brier_score": 0.0078,
+        "confusion_matrix": {
+          "tn": 532,
+          "fp": 4,
+          "fn": 4,
+          "tp": 426
+        }
+      },
+      "test": {
+        "accuracy": 0.989,
+        "precision_fake": 0.9944,
+        "recall_fake": 0.978,
+        "f1_fake": 0.9861,
+        "f1_macro": 0.9885,
+        "roc_auc": 0.9994,
+        "brier_score": 0.0078,
+        "confusion_matrix": {
+          "tn": 1083,
+          "fp": 4,
+          "fn": 16,
+          "tp": 711
+        }
+      }
+    }
+  ],
+  "comparison_headline": [
+    {
+      "model_name": "Logistic Regression",
+      "features": "tfidf",
+      "fit_seconds": 0.06,
+      "valid": {
+        "accuracy": 0.9286,
+        "precision_fake": 0.9149,
+        "recall_fake": 0.9256,
+        "f1_fake": 0.9202,
+        "f1_macro": 0.9278,
+        "roc_auc": 0.9855,
+        "brier_score": 0.0506,
+        "confusion_matrix": {
+          "tn": 499,
+          "fp": 37,
+          "fn": 32,
+          "tp": 398
+        }
+      },
+      "test": {
+        "accuracy": 0.9515,
+        "precision_fake": 0.9419,
+        "recall_fake": 0.9367,
+        "f1_fake": 0.9393,
+        "f1_macro": 0.9495,
+        "roc_auc": 0.9884,
+        "brier_score": 0.0457,
+        "confusion_matrix": {
+          "tn": 1045,
+          "fp": 42,
+          "fn": 46,
+          "tp": 681
+        }
+      }
+    },
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "features": "tfidf",
+      "fit_seconds": 0.0,
+      "valid": {
+        "accuracy": 0.9327,
+        "precision_fake": 0.9065,
+        "recall_fake": 0.9465,
+        "f1_fake": 0.9261,
+        "f1_macro": 0.9322,
+        "roc_auc": 0.9829,
+        "brier_score": 0.0552,
+        "confusion_matrix": {
+          "tn": 494,
+          "fp": 42,
+          "fn": 23,
+          "tp": 407
+        }
+      },
+      "test": {
+        "accuracy": 0.93,
+        "precision_fake": 0.8947,
+        "recall_fake": 0.9354,
+        "f1_fake": 0.9146,
+        "f1_macro": 0.9276,
+        "roc_auc": 0.9824,
+        "brier_score": 0.0552,
+        "confusion_matrix": {
+          "tn": 1007,
+          "fp": 80,
+          "fn": 47,
+          "tp": 680
+        }
+      }
+    },
+    {
+      "model_name": "Linear SVM (Calibrated)",
+      "features": "tfidf",
+      "fit_seconds": 0.08,
+      "valid": {
+        "accuracy": 0.941,
+        "precision_fake": 0.9191,
+        "recall_fake": 0.9512,
+        "f1_fake": 0.9349,
+        "f1_macro": 0.9405,
+        "roc_auc": 0.9871,
+        "brier_score": 0.0428,
+        "confusion_matrix": {
+          "tn": 500,
+          "fp": 36,
+          "fn": 21,
+          "tp": 409
+        }
+      },
+      "test": {
+        "accuracy": 0.9509,
+        "precision_fake": 0.9288,
+        "recall_fake": 0.9505,
+        "f1_fake": 0.9395,
+        "f1_macro": 0.9491,
+        "roc_auc": 0.9895,
+        "brier_score": 0.0367,
+        "confusion_matrix": {
+          "tn": 1034,
+          "fp": 53,
+          "fn": 36,
+          "tp": 691
+        }
+      }
+    },
+    {
+      "model_name": "Decision Tree",
+      "features": "tfidf",
+      "fit_seconds": 0.7,
+      "valid": {
+        "accuracy": 0.8923,
+        "precision_fake": 0.9116,
+        "recall_fake": 0.8395,
+        "f1_fake": 0.8741,
+        "f1_macro": 0.89,
+        "roc_auc": 0.9055,
+        "brier_score": 0.0922,
+        "confusion_matrix": {
+          "tn": 501,
+          "fp": 35,
+          "fn": 69,
+          "tp": 361
+        }
+      },
+      "test": {
+        "accuracy": 0.8958,
+        "precision_fake": 0.9088,
+        "recall_fake": 0.8226,
+        "f1_fake": 0.8635,
+        "f1_macro": 0.8896,
+        "roc_auc": 0.9057,
+        "brier_score": 0.0896,
+        "confusion_matrix": {
+          "tn": 1027,
+          "fp": 60,
+          "fn": 129,
+          "tp": 598
+        }
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "features": "tfidf",
+      "fit_seconds": 0.53,
+      "valid": {
+        "accuracy": 0.9151,
+        "precision_fake": 0.9028,
+        "recall_fake": 0.907,
+        "f1_fake": 0.9049,
+        "f1_macro": 0.9141,
+        "roc_auc": 0.9694,
+        "brier_score": 0.0717,
+        "confusion_matrix": {
+          "tn": 494,
+          "fp": 42,
+          "fn": 40,
+          "tp": 390
+        }
+      },
+      "test": {
+        "accuracy": 0.9294,
+        "precision_fake": 0.9334,
+        "recall_fake": 0.8872,
+        "f1_fake": 0.9097,
+        "f1_macro": 0.9259,
+        "roc_auc": 0.9724,
+        "brier_score": 0.0661,
+        "confusion_matrix": {
+          "tn": 1041,
+          "fp": 46,
+          "fn": 82,
+          "tp": 645
+        }
+      }
+    },
+    {
+      "model_name": "K-Nearest Neighbors",
+      "features": "tfidf",
+      "fit_seconds": 0.0,
+      "valid": {
+        "accuracy": 0.8944,
+        "precision_fake": 0.832,
+        "recall_fake": 0.9558,
+        "f1_fake": 0.8896,
+        "f1_macro": 0.8942,
+        "roc_auc": 0.972,
+        "brier_score": 0.0812,
+        "confusion_matrix": {
+          "tn": 453,
+          "fp": 83,
+          "fn": 19,
+          "tp": 411
+        }
+      },
+      "test": {
+        "accuracy": 0.8688,
+        "precision_fake": 0.7763,
+        "recall_fake": 0.945,
+        "f1_fake": 0.8524,
+        "f1_macro": 0.8672,
+        "roc_auc": 0.9651,
+        "brier_score": 0.0939,
+        "confusion_matrix": {
+          "tn": 889,
+          "fp": 198,
+          "fn": 40,
+          "tp": 687
+        }
+      }
+    },
+    {
+      "model_name": "Gradient Boosting (SVD)",
+      "features": "svd",
+      "fit_seconds": 23.27,
+      "valid": {
+        "accuracy": 0.9099,
+        "precision_fake": 0.882,
+        "recall_fake": 0.9209,
+        "f1_fake": 0.901,
+        "f1_macro": 0.9092,
+        "roc_auc": 0.9731,
+        "brier_score": 0.0649,
+        "confusion_matrix": {
+          "tn": 483,
+          "fp": 53,
+          "fn": 34,
+          "tp": 396
+        }
+      },
+      "test": {
+        "accuracy": 0.925,
+        "precision_fake": 0.9053,
+        "recall_fake": 0.9078,
+        "f1_fake": 0.9066,
+        "f1_macro": 0.922,
+        "roc_auc": 0.9759,
+        "brier_score": 0.0581,
+        "confusion_matrix": {
+          "tn": 1018,
+          "fp": 69,
+          "fn": 67,
+          "tp": 660
+        }
+      }
+    },
+    {
+      "model_name": "XGBoost (SVD)",
+      "features": "svd",
+      "fit_seconds": 0.68,
+      "valid": {
+        "accuracy": 0.9161,
+        "precision_fake": 0.8921,
+        "recall_fake": 0.9233,
+        "f1_fake": 0.9074,
+        "f1_macro": 0.9154,
+        "roc_auc": 0.9764,
+        "brier_score": 0.06,
+        "confusion_matrix": {
+          "tn": 488,
+          "fp": 48,
+          "fn": 33,
+          "tp": 397
+        }
+      },
+      "test": {
+        "accuracy": 0.9294,
+        "precision_fake": 0.9177,
+        "recall_fake": 0.9051,
+        "f1_fake": 0.9114,
+        "f1_macro": 0.9264,
+        "roc_auc": 0.9794,
+        "brier_score": 0.0511,
+        "confusion_matrix": {
+          "tn": 1028,
+          "fp": 59,
+          "fn": 69,
+          "tp": 658
+        }
+      }
+    }
+  ]
+}

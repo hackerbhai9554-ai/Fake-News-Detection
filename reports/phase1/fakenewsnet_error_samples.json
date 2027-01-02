@@ -1,0 +1,105 @@
+{
+  "dataset": "fakenewsnet",
+  "false_positives_count": 62,
+  "false_negatives_count": 263,
+  "top_confident_false_positives": [
+    {
+      "text": "Angelina Jolie Opens Up About Her Split With Brad Pitt And Her Relationship With Her Father",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9253
+    },
+    {
+      "text": "Brad Pitt opens up about Jennifer Aniston split, Angelina Jolie",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.9187
+    },
+    {
+      "text": "Kylie Jenner and Travis Scott on Love, Making It Work, and the Kardashian Curse",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8838
+    },
+    {
+      "text": "Beyonce\u0301 and JAY-Z Had a Drama-Filled Delivery During the Birth of Their Twins! (EXCLUSIVE)",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8405
+    },
+    {
+      "text": "Blake Shelton and Miranda Lambert: Why Their Past Relationship Drama is Resurfacing",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7514
+    },
+    {
+      "text": "Why Celebrities Like Blake Shelton, Nicole Kidman and Blake Lively Left Hollywood",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7494
+    },
+    {
+      "text": "Clinton's Lead Over Trump Shrinks to 3 Points: New NBC News/WSJ Poll",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7236
+    },
+    {
+      "text": "Ben Affleck buys $19 million mansion half a mile from Jennifer Garner",
+      "binary_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7101
+    }
+  ],
+  "top_confident_false_negatives": [
+    {
+      "text": "Affordable Fashion & Style Blog",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0269
+    },
+    {
+      "text": "National Guard Storms Mexico Border, Makes Game-Changing Impact In Just 30 Days",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0394
+    },
+    {
+      "text": "Kendra Wilkinson Admits She's Open to Having a Third Child with Husband Hank Baskett",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0422
+    },
+    {
+      "text": "Oscars Presenters List 2018 \u2013 Stars Presenting At Academy Awards",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0439
+    },
+    {
+      "text": "Ryan Lochte cleared of false-report charge after incident at Rio Olympics",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0496
+    },
+    {
+      "text": "How I Learned to Tolerate Blake Lively",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0531
+    },
+    {
+      "text": "Robyn Is the Only Wife Standing by Kody Brown Amid 'Sister Wives' Cancellation",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0547
+    },
+    {
+      "text": "Gigi Hadid pulls out of Victoria's Secret Fashion Show following 'racist' Buddha Instagram video",
+      "binary_label": 1,
+      "pred_label": 0,
+      "prob_fake": 0.0598
+    }
+  ]
+}
